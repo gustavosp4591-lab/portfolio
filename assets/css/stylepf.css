@@ -279,7 +279,7 @@ body.is-loading {
 }
 
 .hero__cargo-text {
-  font-size: clamp(22px, 3vw, 35px);
+  font-size: 35px;
   font-weight: 300;
   color: #dedede;
   line-height: 1.55;
