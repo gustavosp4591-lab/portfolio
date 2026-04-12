@@ -106,13 +106,14 @@ body.is-loading {
   align-items: center;
   gap: 18px;
   font-size: clamp(36px, 7vw, 80px);
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -0.02em;
-  color: #F2F0EB;
+  color: #dedede;
   opacity: 0;
   transform: translateY(60px);
   pointer-events: none;
   user-select: none;
+  z-index: 2;
 }
 
 .loader__dot {
@@ -278,7 +279,7 @@ body.is-loading {
 }
 
 .hero__cargo-text {
-  font-size: 35px;
+  font-size: clamp(22px, 3vw, 35px);
   font-weight: 300;
   color: #dedede;
   line-height: 1.55;
