@@ -1,5 +1,3 @@
-
-
 /* =============================================
    CURSOR PERSONALIZADO
 ============================================= */
@@ -32,14 +30,14 @@ document.addEventListener('mousemove', function (e) {
 })();
 
 document.addEventListener('mouseover', function (e) {
-  if (e.target.closest('a, button, .skill-card, .projeto-item')) {
+  if (e.target.closest('a, button, .skill-card, .projeto-card')) {
     cursorRing.classList.add('cursor-ring--hover');
     cursorDot.classList.add('cursor-dot--hover');
   }
 });
 
 document.addEventListener('mouseout', function (e) {
-  if (e.target.closest('a, button, .skill-card, .projeto-item')) {
+  if (e.target.closest('a, button, .skill-card, .projeto-card')) {
     cursorRing.classList.remove('cursor-ring--hover');
     cursorDot.classList.remove('cursor-dot--hover');
   }
@@ -64,10 +62,10 @@ for (var i = 0; i < words.length; i++) {
 }
 
 /* Duração de cada etapa em milissegundos */
-var tempoEntrada = 400;
-var tempoVisivel = 480;
-var tempoSaida   = 280;
-var tempoEntrePalavras = 80;
+var tempoEntrada = 250;
+var tempoVisivel = 280;
+var tempoSaida   = 180;
+var tempoEntrePalavras = 40;
 
 /* Calcula quando cada palavra começa */
 function getStartTime(index) {
@@ -198,9 +196,9 @@ function initHero() {
     scrollTrigger: { trigger: '.projetos', start: 'top 80%' },
     opacity: 0, y: 30, duration: 0.7, ease: 'power3.out'
   });
-  gsap.from('.projeto-item', {
-    scrollTrigger: { trigger: '.projeto-list', start: 'top 82%' },
-    opacity: 0, y: 40, duration: 0.6, ease: 'power3.out', stagger: 0.12
+  gsap.from('.stack-card', {
+    scrollTrigger: { trigger: '.stack-wrapper', start: 'top 90%' },
+    opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.1
   });
   gsap.from('.contato__tag', {
     scrollTrigger: { trigger: '.contato', start: 'top 80%' },
@@ -269,32 +267,53 @@ document.querySelectorAll(
 });
 
 /* =============================================
-   PREVIEW cursor nos projetos
+   PROJETOS — STACKING SCROLL
 ============================================= */
 
-var preview      = document.getElementById('projetoPreview');
-var previewImg   = document.getElementById('projetoPreviewImg');
-var previewLabel = document.getElementById('projetoPreviewLabel');
-var prevX = 0, prevY = 0;
+var cards  = document.querySelectorAll('.stack-card');
+var total  = cards.length;
+var bar    = document.getElementById('progressBar');
+var dots   = [];
 
-document.querySelectorAll('.projeto-item').forEach(function (item) {
-  item.addEventListener('mouseenter', function () {
-    previewImg.src = item.dataset.preview || '';
-    previewLabel.textContent = item.dataset.label || '';
-    preview.classList.add('visible');
-  });
-  item.addEventListener('mouseleave', function () {
-    preview.classList.remove('visible');
-  });
-});
+for (var pi = 0; pi < total; pi++) {
+  var pd = document.createElement('div');
+  pd.className = 'progress-dot' + (pi === 0 ? ' active' : '');
+  bar.appendChild(pd);
+  dots.push(pd);
+}
 
-(function tickPreview() {
-  prevX += (mouseX - prevX) * 0.1;
-  prevY += (mouseY - prevY) * 0.1;
-  preview.style.left = (prevX + 24) + 'px';
-  preview.style.top  = (prevY - 110) + 'px';
-  requestAnimationFrame(tickPreview);
-})();
+function onStackScroll() {
+  if (!cards.length) return;
+
+  var winH      = window.innerHeight;
+  var firstRect = cards[0].getBoundingClientRect();
+  var lastRect  = cards[total - 1].getBoundingClientRect();
+  var inSection = firstRect.top <= 0 && lastRect.bottom > 0;
+
+  bar.classList.toggle('visible', inSection);
+
+  cards.forEach(function(card, idx) {
+    var rect     = card.getBoundingClientRect();
+    var buried   = Math.max(0, -rect.top);
+    var progress = Math.min(buried / winH, 1);
+
+    if (idx < total - 1) {
+      var scale  = 1 - progress * 0.07;
+      var bright = 1 - progress * 0.55;
+      card.style.transform = 'scale(' + scale + ')';
+      card.style.filter    = 'brightness(' + bright + ')';
+    }
+
+    if (rect.top <= 1 && rect.bottom > winH * 0.5) {
+      dots.forEach(function(dot, di) {
+        dot.classList.toggle('active', di === idx);
+      });
+    }
+  });
+}
+
+window.addEventListener('scroll', onStackScroll, { passive: true });
+onStackScroll();
 
 /* =============================================
    RELÓGIO no footer

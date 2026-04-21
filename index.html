@@ -194,67 +194,92 @@
   </section>
 
   <!-- ══════════════════════════════════════
-       PROJETOS
+       PROJETOS — STACKING CARDS
   ══════════════════════════════════════ -->
-  <div class="projeto-preview" id="projetoPreview">
-    <img class="projeto-preview-img" id="projetoPreviewImg" src="" alt="">
-    <span class="projeto-preview-label" id="projetoPreviewLabel"></span>
-  </div>
 
-  <section id="projetos" class="projetos">
-    <div class="projetos__inner">
-      <div class="projetos__header">
-        <span class="projetos__tag">// Trabalhos</span>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div class="stack-wrapper" id="projetos">
+
+    <div class="stack-card" data-index="0">
+      <div class="card__grid">
+        <div class="card__img-side">
+          <span class="card__projects-label">Trabalhos</span>
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1400&q=85&fit=crop" alt="Portfolio Pessoal">
+          <a href="#" class="card__view-btn" target="_blank">View</a>
+        </div>
+        <div class="card__text-side">
+          <div class="card__text-top">
+            <span class="card__year">（2025）</span>
+            <h2 class="card__title">Portfolio Pessoal</h2>
+            <p class="card__desc">
+              Site pessoal construído do zero com loader multilíngue,
+              animações GSAP e estética editorial. Foco total em
+              experiência do usuário e identidade visual consistente.
+            </p>
+          </div>
+          <div class="card__text-bottom">
+            <span class="card__tag-line">HTML / CSS</span>
+            <span class="card__tag-line">JavaScript</span>
+            <span class="card__tag-line">GSAP</span>
+          </div>
+        </div>
       </div>
-      <ul class="projeto-list">
-
-        <li class="projeto-item"
-            data-preview="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=640&q=70&fit=crop"
-            data-label="Portfolio">
-          <a href="#" class="projeto-link" target="_blank">
-            <span class="projeto-name">Portfolio Pessoal</span>
-            <div class="projeto-meta">
-              <span class="projeto-badge">HTML/CSS</span>
-              <span class="projeto-badge">GSAP</span>
-              <span class="projeto-badge">JavaScript</span>
-            </div>
-            <span class="projeto-year">2025</span>
-            <span class="projeto-arrow">↗</span>
-          </a>
-        </li>
-
-        <li class="projeto-item"
-            data-preview="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=640&q=70&fit=crop"
-            data-label="App Clima">
-          <a href="#" class="projeto-link" target="_blank">
-            <span class="projeto-name">App de Clima</span>
-            <div class="projeto-meta">
-              <span class="projeto-badge">JavaScript</span>
-              <span class="projeto-badge">API REST</span>
-              <span class="projeto-badge">CSS</span>
-            </div>
-            <span class="projeto-year">2026</span>
-            <span class="projeto-arrow">↗</span>
-          </a>
-        </li>
-
-        <li class="projeto-item"
-            data-preview="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=640&q=70&fit=crop"
-            data-label="UI Clone">
-          <a href="#" class="projeto-link" target="_blank">
-            <span class="projeto-name">Interface Clone</span>
-            <div class="projeto-meta">
-              <span class="projeto-badge">React</span>
-              <span class="projeto-badge">CSS Modules</span>
-            </div>
-            <span class="projeto-year">2024</span>
-            <span class="projeto-arrow">↗</span>
-          </a>
-        </li>
-
-      </ul>
     </div>
-  </section>
+
+    <div class="stack-card" data-index="1">
+      <div class="card__grid">
+        <div class="card__img-side">
+          <span class="card__projects-label">Trabalhos</span>
+          <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=1400&q=85&fit=crop" alt="App de Clima">
+          <a href="#" class="card__view-btn" target="_blank">View</a>
+        </div>
+        <div class="card__text-side">
+          <div class="card__text-top">
+            <span class="card__year">（2026）</span>
+            <h2 class="card__title">App de Clima</h2>
+            <p class="card__desc">
+              Aplicação que consome API de clima em tempo real.
+              Interface limpa com feedback visual dinâmico de acordo
+              com as condições meteorológicas da cidade.
+            </p>
+          </div>
+          <div class="card__text-bottom">
+            <span class="card__tag-line">JavaScript</span>
+            <span class="card__tag-line">API REST</span>
+            <span class="card__tag-line">CSS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack-card" data-index="2">
+      <div class="card__grid">
+        <div class="card__img-side">
+          <span class="card__projects-label">Trabalhos</span>
+          <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1400&q=85&fit=crop" alt="Interface Clone">
+          <a href="#" class="card__view-btn" target="_blank">View</a>
+        </div>
+        <div class="card__text-side">
+          <div class="card__text-top">
+            <span class="card__year">（2024）</span>
+            <h2 class="card__title">Interface Clone</h2>
+            <p class="card__desc">
+              Recriação fiel de uma interface de referência para treinar
+              componentização, CSS Modules e boas práticas de
+              desenvolvimento com React.
+            </p>
+          </div>
+          <div class="card__text-bottom">
+            <span class="card__tag-line">React</span>
+            <span class="card__tag-line">CSS Modules</span>
+            <span class="card__tag-line">Vite</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 
   <!-- ══════════════════════════════════════
        CONTATO
@@ -267,15 +292,15 @@
         <h2 class="contato__headline">Aberto a<br><em>oportunidades</em><br>e projetos.</h2>
         <p class="contato__sub">Procuro meu primeiro estágio em front-end. Se você tem um projeto interessante ou uma vaga, me manda uma mensagem.</p>
         <div class="contato__cta-wrap">
-          <a href="/cdn-cgi/l/email-protection#0e7d6b7b6b636f67624e6b636f6762206d6163" class="contato__cta-primary">Enviar e-mail &#x2198;&#xFE0E;</a>
+          <a href="mailto:gustavo.sp4591@gmail.com" class="contato__cta-primary">Enviar e-mail &#x2198;&#xFE0E;</a>
           <a href="https://linkedin.com/in/gustavo-da-cruz-carvalho-92279437b/" target="_blank" class="contato__cta-secondary">LinkedIn</a>
         </div>
       </div>
 
       <div class="contato__right">
         <div class="contato__links">
-          <a href="https://mail.google.com/mail/u/0/#inbox" class="contato__link">
-            <span><span class="__cf_email__" data-cfemail="33405646565e525a5f73565e525a5f1d505c5e">gustavo.sp4591@gmail.com</span></span>
+          <a href="mailto:gustavo.sp4591@gmail.com" class="contato__link">
+            <span>gustavo.sp4591@gmail.com</span>
             <div style="display:flex;align-items:center;gap:20px">
               <span class="contato__link-label">E-mail</span>
               <span class="contato__link-arrow">&#x2198;&#xFE0E;</span>
